@@ -27,10 +27,66 @@
         <h2>Your Playlist</h2>
 
         <div class="playlist-controls">
-            <button id="shuffleButton">Shuffle: OFF</button>
-            <button id="nextButton">Next Song</button>
-            <button id="importButton">Import Playlist</button>
-            <button id="exportButton">Export Playlist</button>
+
+            <!-- Shuffle -->
+            <button id="shuffleButton" type="button"
+                title="Shuffle: OFF" aria-label="Shuffle"
+                aria-pressed="false">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="m18 14 4 4-4 4"/>
+                    <path d="m18 2 4 4-4 4"/>
+                    <path d="M2 18h2.5c6 0 9-12 15-12H22"/>
+                    <path d="M2 6h2.5c6 0 9 12 15 12H22"/>
+                </svg>
+
+            </button>
+
+            <!-- Next Song -->
+            <button id="nextButton" type="button"
+                title="Next Song" aria-label="Next Song">
+
+                <svg viewBox="0 0 24 24" fill="currentColor"
+                    aria-hidden="true">
+                    <path d="M5 4v16l12-8z"/>
+                    <rect x="18" y="4" width="3" height="16" rx="1"/>
+                </svg>
+
+            </button>
+
+            <!-- Import Playlist -->
+            <button id="importButton" type="button"
+                title="Import Playlist" aria-label="Import Playlist">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M12 3v12"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M4 16v5h16v-5"/>
+                </svg>
+
+            </button>
+
+            <!-- Export Playlist -->
+            <button id="exportButton" type="button"
+                title="Export Playlist" aria-label="Export Playlist">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M12 16V3"/>
+                    <path d="m7 8 5-5 5 5"/>
+                    <path d="M4 16v5h16v-5"/>
+                </svg>
+
+            </button>
+
         </div>
 
         <input

@@ -233,11 +233,12 @@ shuffleButton.addEventListener("click", function() {
 
     if (shuffleEnabled) {
         createShuffleQueue();
-        shuffleButton.textContent = "Shuffle: ON";
     } else {
         shuffleQueue = [];
-        shuffleButton.textContent = "Shuffle: OFF";
     }
+
+    shuffleButton.setAttribute("aria-pressed", shuffleEnabled);
+    shuffleButton.title = shuffleEnabled ? "Shuffle: ON" : "Shuffle: OFF";
 });
 
 

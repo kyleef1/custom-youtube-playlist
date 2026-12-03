@@ -63,14 +63,53 @@ button:hover {
 /* PLAYLIST CONTROL BUTTONS */
 
 .playlist-controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 20px;
+    padding: 8px 0 16px;
+    border-bottom: 1px solid #383838;
 }
 
 .playlist-controls button {
-    width: 100%;
+    background: transparent;
+    color: #b3b3b3;
+    padding: 10px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.playlist-controls button svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.playlist-controls button:hover {
+    background: transparent;
+    color: white;
+    transform: scale(1.12);
+}
+
+.playlist-controls button:active {
+    transform: scale(0.95);
+}
+
+.playlist-controls button:focus-visible {
+    outline: 2px solid #b3b3b3;
+    outline-offset: 2px;
+}
+
+/* Active shuffle state */
+
+#shuffleButton[aria-pressed="true"] {
+    color: #e60012;
 }
 
 /* INDEPENDENT PLAYLIST SCROLL */
