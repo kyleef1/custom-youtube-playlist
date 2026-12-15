@@ -137,9 +137,30 @@ playButton.addEventListener("click", async function() {
 });
 
 
-// Display all songs
+const defaultTabTitle = document.title;
+let currentTabTitle = "";
+let titleTimer;
 
+function updateTabTitle() {
+    const title = playlist[currentSongIndex]?.title || "";
+    if (title === currentTabTitle) return;
+
+    clearInterval(titleTimer);
+    currentTabTitle = title;
+    document.title = title || defaultTabTitle;
+    if (!title) return;
+
+    const characters = Array.from(title + " • ");
+    titleTimer = setInterval(() => {
+        characters.push(characters.shift());
+        // Preserve leading spaces so the tab doesn't skip a step between words.
+        document.title = characters.join("").replace(/^ /, "\u00a0");
+    }, 375);
+}
+
+// Display all songs
 function displayPlaylist() {
+    updateTabTitle();
     playlistElement.innerHTML = "";
 
     playlist.forEach(function(song, index) {
