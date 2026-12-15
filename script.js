@@ -5,6 +5,8 @@ const videoContainer = document.getElementById("videoContainer");
 const playlistElement = document.getElementById("playlist");
 const nextButton = document.getElementById("nextButton");
 const shuffleButton = document.getElementById("shuffleButton");
+const playlistNameElement = document.getElementById("playlistName");
+const playlistNameKey = "nintendoPlaylistName";
 
 let shuffleEnabled = false;
 let shuffleQueue = [];
@@ -12,6 +14,11 @@ let shuffleQueue = [];
 let playlist = [];
 
 try {
+    const savedName = localStorage.getItem(playlistNameKey);
+    if (savedName) {
+        playlistNameElement.textContent = savedName;
+    }
+
     const saved = localStorage.getItem("nintendoPlaylist");
 
     if (saved) {
@@ -322,7 +329,16 @@ function validateVideoID(id) {
 const exportButton = document.getElementById("exportButton");
 const importButton = document.getElementById("importButton");
 const importFile = document.getElementById("importFile");
-const playlistNameElement = document.getElementById("playlistName");
+function savePlaylistName() {
+    const name = playlistNameElement.textContent.trim() || "Unnamed Playlist";
+    try {
+        localStorage.setItem(playlistNameKey, name);
+    } catch (error) {
+        console.error("Could not save playlist name:", error);
+    }
+}
+
+playlistNameElement.addEventListener("input", savePlaylistName);
 
 playlistNameElement.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
@@ -465,6 +481,7 @@ if (file.size > 1024 * 1024) {
         playlistNameElement.textContent =
             importedName || "Unnamed Playlist";
 
+        savePlaylistName();
         savePlaylist();
 
         if (playlist.length > 0 && currentSongIndex === -1) {
