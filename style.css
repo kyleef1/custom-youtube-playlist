@@ -60,6 +60,16 @@ button:hover {
     margin-top: 0;
 }
 
+#playlistName {
+    cursor: text;
+    border-radius: 4px;
+}
+
+#playlistName:focus-visible {
+    outline: 2px solid #b3b3b3;
+    outline-offset: 4px;
+}
+
 /* PLAYLIST CONTROL BUTTONS */
 
 .playlist-controls {

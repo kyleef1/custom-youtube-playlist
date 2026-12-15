@@ -322,6 +322,19 @@ function validateVideoID(id) {
 const exportButton = document.getElementById("exportButton");
 const importButton = document.getElementById("importButton");
 const importFile = document.getElementById("importFile");
+const playlistNameElement = document.getElementById("playlistName");
+
+playlistNameElement.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        playlistNameElement.blur();
+    }
+});
+
+playlistNameElement.addEventListener("blur", function() {
+    playlistNameElement.textContent =
+        playlistNameElement.textContent.trim() || "Unnamed Playlist";
+});
 
 exportButton.addEventListener("click", function() {
     if (playlist.length === 0) {
@@ -353,20 +366,11 @@ exportButton.addEventListener("click", function() {
     const link = document.createElement("a");
 
     link.href = downloadURL;
-    
-    const playlistName = prompt(
-        "Enter a name for your playlist:",
-        "my playlist"
-    );
 
-    if (playlistName === null) {
-        URL.revokeObjectURL(downloadURL);
-        return;
-    }
-
+    const playlistName = playlistNameElement.textContent.trim();
     const safeName = playlistName
         .replace(/[<>:"/\\|?*\x00-\x1F]/g, "")
-        .trim() || "Nintendo Music Collection";
+        .trim() || "Unnamed Playlist";
 
     link.download = `${safeName}.txt`;
 
@@ -453,6 +457,13 @@ if (file.size > 1024 * 1024) {
         } else {
             playlist.push(...importedSongs);
         }
+
+        const importedName = file.name
+            .replace(/\.txt$/i, "")
+            .trim();
+
+        playlistNameElement.textContent =
+            importedName || "Unnamed Playlist";
 
         savePlaylist();
 
