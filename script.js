@@ -71,6 +71,13 @@ function onPlayerReady(event) {
 
 // Add a song to our playlist
 
+youtubeInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        playButton.click();
+    }
+});
+
 playButton.addEventListener("click", async function() {
     const url = youtubeInput.value.trim();
     const videoID = getYouTubeVideoID(url);
