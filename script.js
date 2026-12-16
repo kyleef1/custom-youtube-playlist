@@ -76,6 +76,28 @@ function onPlayerReady(event) {
     }
 }
 
+const playlistScroll = document.querySelector(".playlist-scroll");
+const bottomButton = document.getElementById("playlistBottom");
+
+function atPlaylistBottom() {
+    return playlistScroll.scrollHeight - playlistScroll.clientHeight - playlistScroll.scrollTop <= 1;
+}
+
+function updateBottomButton() {
+    bottomButton.hidden = atPlaylistBottom();
+}
+
+function scrollToPlaylistBottom() {
+    playlistScroll.scrollTop = playlistScroll.scrollHeight;
+    updateBottomButton();
+}
+
+bottomButton.addEventListener("click", scrollToPlaylistBottom);
+playlistScroll.addEventListener("scroll", updateBottomButton);
+const playlistObserver = new ResizeObserver(updateBottomButton);
+playlistObserver.observe(playlistScroll);
+playlistObserver.observe(playlistElement);
+
 // Add a song to our playlist
 
 youtubeInput.addEventListener("keydown", function(event) {
@@ -110,6 +132,7 @@ playButton.addEventListener("click", async function() {
         playSong(0);
     }
 
+    scrollToPlaylistBottom();
     youtubeInput.value = "";
 
     try {
@@ -127,9 +150,14 @@ playButton.addEventListener("click", async function() {
 
         const data = await response.json();
 
+        // A longer title can wrap. Keep the bottom visible unless the user scrolled up.
+        const keepBottom = atPlaylistBottom() && playlist.at(-1) === song;
         song.title = data.title;
         savePlaylist();
         displayPlaylist();
+        if (keepBottom) {
+            scrollToPlaylistBottom();
+        }
 
     } catch (error) {
         console.warn("Title lookup failed:", error);

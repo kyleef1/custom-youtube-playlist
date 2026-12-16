@@ -124,6 +124,26 @@ button:hover {
 
 /* INDEPENDENT PLAYLIST SCROLL */
 
+.playlist-container {
+    position: relative;
+}
+
+#playlistBottom {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #0009;
+}
+
+#playlistBottom svg {
+    vertical-align: middle;
+}
+
 .playlist-scroll {
     height: 55vh;
     min-height: 250px;

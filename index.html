@@ -10,7 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Youtube Music Player</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=3">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -103,8 +103,18 @@
             hidden
         >
 
-        <div class="playlist-scroll">
-            <ul id="playlist"></ul>
+        <div class="playlist-container">
+            <div class="playlist-scroll">
+                <ul id="playlist"></ul>
+            </div>
+            <button type="button" id="playlistBottom" hidden
+                aria-label="Go to bottom of playlist" title="Go to bottom of playlist">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 4v16m-7-7 7 7 7-7"/>
+                </svg>
+            </button>
         </div>
 
     </section>
