@@ -14,10 +14,6 @@ body {
     padding: 30px;
 }
 
-h1 {
-    color: #e60012;
-}
-
 /* BUTTONS */
 
 button {
@@ -40,8 +36,8 @@ button:hover {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
     gap: 24px;
-    width: min(1400px, 100%);
-    margin: 30px auto;
+    width: min(1680px, 100%);
+    margin: 0 auto;
     text-align: left;
 }
 
@@ -61,6 +57,8 @@ button:hover {
 }
 
 #playlistName {
+    text-align: center;
+    overflow-wrap: anywhere;
     cursor: text;
     border-radius: 4px;
 }
@@ -144,8 +142,17 @@ button:hover {
     vertical-align: middle;
 }
 
+#playlistBottom.to-top svg {
+    transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #playlistBottom svg {
+        transition: transform 200ms ease-in-out;
+    }
+}
+
 .playlist-scroll {
-    height: 55vh;
     min-height: 250px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -197,6 +204,10 @@ button:hover {
 
 /* YOUTUBE VIDEO PLAYER */
 
+.player-panel {
+    text-align: center;
+}
+
 #videoContainer {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -214,13 +225,18 @@ button:hover {
 
 .song-input {
     display: flex;
-    gap: 10px;
+    gap: 12px;
+}
+
+.song-input input,
+.song-input button {
+    font-size: 1rem;
+    padding: 16px 20px;
 }
 
 .song-input input {
     flex: 1;
     min-width: 0;
-    padding: 12px;
     border: none;
     border-radius: 6px;
     font-family: inherit;
@@ -228,6 +244,59 @@ button:hover {
 
 .song-input button {
     flex-shrink: 0;
+}
+
+@media (min-width: 801px) {
+    .music-player {
+        min-height: calc(100dvh - 60px);
+        /* Both titles start in the center row. The playlist extends through the bottom row. */
+        grid-template-rows: 1fr auto 1fr;
+        row-gap: 0;
+    }
+
+    .playlist-panel,
+    .player-panel {
+        display: grid;
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 0;
+    }
+
+    .playlist-content,
+    .player-content {
+        grid-row: 2;
+        padding-block: 24px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .playlist-content {
+        grid-row: 2 / -1;
+    }
+
+    #playlistName {
+        font-size: 1.6875rem;
+    }
+
+    .playlist-container {
+        flex: 1;
+        min-height: 250px;
+    }
+
+    .playlist-scroll {
+        position: absolute;
+        inset: 0;
+    }
+
+    .player-panel {
+        font-size: 1.125rem;
+    }
+
+    #videoContainer {
+        max-width: max(480px, calc((100dvh - 330px) * 16 / 9));
+        align-self: center;
+    }
 }
 
 /* SMALLER SCREENS */

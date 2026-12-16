@@ -77,24 +77,37 @@ function onPlayerReady(event) {
 }
 
 const playlistScroll = document.querySelector(".playlist-scroll");
-const bottomButton = document.getElementById("playlistBottom");
+const scrollButton = document.getElementById("playlistBottom");
 
 function atPlaylistBottom() {
     return playlistScroll.scrollHeight - playlistScroll.clientHeight - playlistScroll.scrollTop <= 1;
 }
 
-function updateBottomButton() {
-    bottomButton.hidden = atPlaylistBottom();
+function updateScrollButton() {
+    scrollButton.hidden = playlistScroll.scrollHeight <= playlistScroll.clientHeight;
+    const atBottom = atPlaylistBottom();
+    scrollButton.classList.toggle("to-top", atBottom);
+    const label = atBottom ? "Go to top of playlist" : "Go to bottom of playlist";
+    if (scrollButton.title !== label) {
+        scrollButton.title = label;
+        scrollButton.setAttribute("aria-label", label);
+    }
 }
 
 function scrollToPlaylistBottom() {
     playlistScroll.scrollTop = playlistScroll.scrollHeight;
-    updateBottomButton();
+    updateScrollButton();
 }
 
-bottomButton.addEventListener("click", scrollToPlaylistBottom);
-playlistScroll.addEventListener("scroll", updateBottomButton);
-const playlistObserver = new ResizeObserver(updateBottomButton);
+scrollButton.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    playlistScroll.scrollTo({
+        top: atPlaylistBottom() ? 0 : playlistScroll.scrollHeight,
+        behavior: reduceMotion ? "instant" : "smooth"
+    });
+});
+playlistScroll.addEventListener("scroll", updateScrollButton);
+const playlistObserver = new ResizeObserver(updateScrollButton);
 playlistObserver.observe(playlistScroll);
 playlistObserver.observe(playlistElement);
 

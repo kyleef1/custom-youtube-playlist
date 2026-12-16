@@ -15,131 +15,126 @@
 </head>
 <body>
 
-    <h1>Youtube Music Player</h1>
-    <p>Your personal soundtrack collection.</p>
-
-    
-    
 <div class="music-player">
 
     <!-- LEFT SIDE: PLAYLIST -->
     <section class="playlist-panel">
+        <div class="playlist-content">
+            <h2
+                id="playlistName"
+                contenteditable="true"
+                role="textbox"
+                aria-label="Playlist name"
+                spellcheck="true"
+            >Unnamed Playlist</h2>
 
-        <h2
-            id="playlistName"
-            contenteditable="true"
-            role="textbox"
-            aria-label="Playlist name"
-            spellcheck="true"
-        >Unnamed Playlist</h2>
+            <div class="playlist-controls">
 
-        <div class="playlist-controls">
+                <!-- Shuffle -->
+                <button id="shuffleButton" type="button"
+                    title="Shuffle: OFF" aria-label="Shuffle"
+                    aria-pressed="false">
 
-            <!-- Shuffle -->
-            <button id="shuffleButton" type="button"
-                title="Shuffle: OFF" aria-label="Shuffle"
-                aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="m18 14 4 4-4 4"/>
+                        <path d="m18 2 4 4-4 4"/>
+                        <path d="M2 18h2.5c6 0 9-12 15-12H22"/>
+                        <path d="M2 6h2.5c6 0 9 12 15 12H22"/>
+                    </svg>
 
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="m18 14 4 4-4 4"/>
-                    <path d="m18 2 4 4-4 4"/>
-                    <path d="M2 18h2.5c6 0 9-12 15-12H22"/>
-                    <path d="M2 6h2.5c6 0 9 12 15 12H22"/>
-                </svg>
+                </button>
 
-            </button>
+                <!-- Next Song -->
+                <button id="nextButton" type="button"
+                    title="Next Song" aria-label="Next Song">
 
-            <!-- Next Song -->
-            <button id="nextButton" type="button"
-                title="Next Song" aria-label="Next Song">
+                    <svg viewBox="0 0 24 24" fill="currentColor"
+                        aria-hidden="true">
+                        <path d="M5 4v16l12-8z"/>
+                        <rect x="18" y="4" width="3" height="16" rx="1"/>
+                    </svg>
 
-                <svg viewBox="0 0 24 24" fill="currentColor"
-                    aria-hidden="true">
-                    <path d="M5 4v16l12-8z"/>
-                    <rect x="18" y="4" width="3" height="16" rx="1"/>
-                </svg>
+                </button>
 
-            </button>
+                <!-- Import Playlist -->
+                <button id="importButton" type="button"
+                    title="Import Playlist" aria-label="Import Playlist">
 
-            <!-- Import Playlist -->
-            <button id="importButton" type="button"
-                title="Import Playlist" aria-label="Import Playlist">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M12 3v12"/>
+                        <path d="m7 10 5 5 5-5"/>
+                        <path d="M4 16v5h16v-5"/>
+                    </svg>
 
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="M12 3v12"/>
-                    <path d="m7 10 5 5 5-5"/>
-                    <path d="M4 16v5h16v-5"/>
-                </svg>
+                </button>
 
-            </button>
+                <!-- Export Playlist -->
+                <button id="exportButton" type="button"
+                    title="Export Playlist" aria-label="Export Playlist">
 
-            <!-- Export Playlist -->
-            <button id="exportButton" type="button"
-                title="Export Playlist" aria-label="Export Playlist">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M12 16V3"/>
+                        <path d="m7 8 5-5 5 5"/>
+                        <path d="M4 16v5h16v-5"/>
+                    </svg>
 
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="M12 16V3"/>
-                    <path d="m7 8 5-5 5 5"/>
-                    <path d="M4 16v5h16v-5"/>
-                </svg>
+                </button>
 
-            </button>
-
-        </div>
-
-        <input
-            type="file"
-            id="importFile"
-            accept=".txt,text/plain"
-            hidden
-        >
-
-        <div class="playlist-container">
-            <div class="playlist-scroll">
-                <ul id="playlist"></ul>
             </div>
-            <button type="button" id="playlistBottom" hidden
-                aria-label="Go to bottom of playlist" title="Go to bottom of playlist">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 4v16m-7-7 7 7 7-7"/>
-                </svg>
-            </button>
-        </div>
 
+            <input
+                type="file"
+                id="importFile"
+                accept=".txt,text/plain"
+                hidden
+            >
+
+            <div class="playlist-container">
+                <div class="playlist-scroll">
+                    <ul id="playlist"></ul>
+                </div>
+                <button type="button" id="playlistBottom" hidden
+                    aria-label="Go to bottom of playlist" title="Go to bottom of playlist">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 4v16m-7-7 7 7 7-7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
     </section>
 
     <!-- RIGHT SIDE: PLAYER -->
     <section class="player-panel">
+        <div class="player-content">
+            <h2>Now Playing</h2>
 
-        <h2>Now Playing</h2>
+            <div id="videoContainer">
+                <div id="youtubePlayer"></div>
+            </div>
 
-        <div id="videoContainer">
-            <div id="youtubePlayer"></div>
+            <h2>Add a Song</h2>
+
+            <div class="song-input">
+                <input
+                    type="text"
+                    id="youtubeURL"
+                    placeholder="Paste YouTube URL here"
+                >
+
+                <button id="playButton">Load Video</button>
+            </div>
         </div>
-
-        <h2>Add a Song</h2>
-
-        <div class="song-input">
-            <input
-                type="text"
-                id="youtubeURL"
-                placeholder="Paste YouTube URL here"
-            >
-
-            <button id="playButton">Load Video</button>
-        </div>
-
     </section>
 
 </div>
