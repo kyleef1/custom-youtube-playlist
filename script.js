@@ -111,7 +111,30 @@ const playlistObserver = new ResizeObserver(updateScrollButton);
 playlistObserver.observe(playlistScroll);
 playlistObserver.observe(playlistElement);
 
-// Add a song to our playlist
+function appendSong(song, requireSave = false) {
+    playlist.push(song);
+    if (!savePlaylist() && requireSave) {
+        playlist.pop();
+        return false;
+    }
+    if (shuffleEnabled) {
+        createShuffleQueue();
+    }
+    displayPlaylist();
+    return true;
+}
+
+// Called by Music Player Companion. Leave playback and the URL input alone.
+function addCompanionSong(id, title) {
+    if (typeof id !== "string" || !validateVideoID(id) ||
+        typeof title !== "string" || !title.trim()) {
+        return "invalid";
+    }
+    if (playlist.some(song => song.id === id)) {
+        return "duplicate";
+    }
+    return appendSong({ id, title: title.trim() }, true) ? "saved" : "failed";
+}
 
 youtubeInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
@@ -134,12 +157,7 @@ playButton.addEventListener("click", async function() {
         title: `Video ${videoID}`
     };
 
-    playlist.push(song);
-    savePlaylist();
-    if (shuffleEnabled) {
-    createShuffleQueue();
-    }
-    displayPlaylist();
+    appendSong(song);
 
     if (currentSongIndex === -1) {
         playSong(0);
@@ -572,8 +590,10 @@ function savePlaylist() {
             "nintendoPlaylist",
             JSON.stringify(playlist)
         );
+        return true;
     } catch (error) {
         console.error("Could not save playlist:", error);
+        return false;
     }
 }
 
