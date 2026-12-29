@@ -246,7 +246,7 @@ button:hover {
     flex-shrink: 0;
 }
 
-@media (min-width: 801px) {
+@media (min-width: 801px) and (orientation: landscape) {
     .music-player {
         min-height: calc(100dvh - 60px);
         /* Both titles start in the center row. The playlist extends through the bottom row. */
@@ -316,5 +316,51 @@ button:hover {
 
     .song-input {
         flex-direction: column;
+    }
+}
+
+/* PORTRAIT MONITOR LAYOUT */
+
+@media (min-width: 801px) and (orientation: portrait) {
+
+    .music-player {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        height: calc(100dvh - 60px);
+        gap: 20px;
+    }
+
+    .player-panel {
+        grid-row: 1;
+    }
+
+    .playlist-panel {
+        grid-row: 2;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .playlist-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .playlist-container {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .playlist-scroll {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+    }
+
+    #videoContainer {
+        max-width: 100%;
+        margin-inline: auto;
     }
 }
