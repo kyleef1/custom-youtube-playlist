@@ -338,7 +338,7 @@ button:hover {
         max-width: max(480px, calc((100dvh - 330px) * 16 / 9));
         align-self: center;
     }
-}
+
 
 /* SMALLER SCREENS */
 
