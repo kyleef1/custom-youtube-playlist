@@ -36,7 +36,7 @@ button:hover {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
     gap: 24px;
-    width: min(1680px, 100%);
+    width: 100%;
     margin: 0 auto;
     text-align: left;
 }
@@ -246,13 +246,54 @@ button:hover {
     flex-shrink: 0;
 }
 
+/* LANDSCAPE MONITOR LAYOUT */
+
 @media (min-width: 801px) and (orientation: landscape) {
+
     .music-player {
-        min-height: calc(100dvh - 60px);
-        /* Both titles start in the center row. The playlist extends through the bottom row. */
-        grid-template-rows: 1fr auto 1fr;
-        row-gap: 0;
+        height: calc(100dvh - 60px);
+        grid-template-rows: minmax(0, 1fr);
     }
+
+    .playlist-panel,
+    .player-panel {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .playlist-content,
+    .player-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+    }
+
+    #playlistName {
+        font-size: 1.6875rem;
+    }
+
+    .playlist-container {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .playlist-scroll {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+    }
+
+    .player-panel {
+        font-size: 1.125rem;
+    }
+
+    #videoContainer {
+        max-width: calc((100dvh - 330px) * 16 / 9);
+        align-self: center;
+    }
+}
 
     .playlist-panel,
     .player-panel {
